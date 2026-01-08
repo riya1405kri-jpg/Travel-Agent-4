@@ -3,41 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>Sign Up</title>
     <link rel="stylesheet" href="agent.css">
 </head>
 <body>
-    
+    <div class="login-container">
+        <h2 class="title">Sign Up</h2>
+        <form id="signup-form">
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit" class="signin-button">Sign Up</button>
+        </form>
+        <div class="bottom-bar"></div>
+        <div class="title2">Already have an account?</div>
+        <a href="popup.html" class="signin-button">Log In</a>
+    </div>
 
-  <div class="login-container">
-
-    <div class="top-bar"></div>
-
-    <h2 class="title">sign up </h2>
-
-    <a href="#" class="login-button google">
-      <img src="googlelogo1.png" alt="">
-      Continue With Google
-    </a>
-
-    <a href="#" class="login-button microsoft">
-      <img src="download_2-removebg-preview.png" alt="">
-      Continue With Microsoft
-    </a>
-
-    <a href="#" class="login-button email">
-        <img src="download3-removebg-preview.png" alt="">
-      Continue With Email
-    </a>
-
-    <div class="bottom-bar"></div>
-    <div class="title2">do you have an account? </div>
-   
-<a href="popup.html" class="signin-button">
-    Log in
-    </a>
-  </div>
-
-  <script src="javascript.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script>
+        document.getElementById('signup-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            window.signUp(email, password);
+        });
+    </script>
 </body>
 </html>
